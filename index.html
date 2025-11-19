@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário</title>
+
+  <!-- FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f6f1ff;
+      --purple: #5a4bbf;
+      --gold: #d8c28f;
+      --dark: #2a204b;
+      --radius: 22px;
+      --glass: rgba(255,255,255,0.55);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Inter', sans-serif;
+      background: radial-gradient(circle at top, #ede7ff, #d8ccff 60%, #b7a6ff);
+      padding:22px;
+      color: var(--dark);
+      line-height:1.6;
+      animation: fadeIn 1.3s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform: translateY(20px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .wrap{
+      max-width:860px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:26px;
+    }
+
+    /* BANNER */
+    .banner{
+      background:linear-gradient(135deg, #5a4bbf, #8b6eff);
+      padding:48px 32px;
+      border-radius:var(--radius);
+      color:#fff;
+      text-align:center;
+      box-shadow:0 8px 28px rgba(0,0,0,0.16);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .banner::after{
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 60%);
+    }
+
+    .banner h1{
+      font-family:'Playfair Display', serif;
+      font-size:2.3rem;
+      letter-spacing:0.5px;
+      margin-bottom:12px;
+    }
+
+    /* CARD GLASS */
+    .card{
+      background: var(--glass);
+      padding:30px;
+      border-radius:var(--radius);
+      box-shadow:0 8px 25px rgba(0,0,0,0.12);
+      border:1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .card h2{
+      font-family:'Playfair Display', serif;
+      font-size:1.7rem;
+      margin-bottom:10px;
+      color:var(--purple);
+      border-left:4px solid var(--gold);
+      padding-left:10px;
+    }
+
+    p{margin-bottom:12px; font-size:1.05rem;}
+
+    /* CITAÇÃO */
+    .quote{
+      font-family:'Playfair Display', serif;
+      background:var(--glass);
+      padding:30px;
+      border-left:5px solid var(--gold);
+      border-radius:var(--radius);
+      font-size:1.28rem;
+      line-height:1.55;
+      box-shadow:0 8px 25px rgba(0,0,0,0.12);
+      backdrop-filter:blur(10px);
+    }
+
+    /* GALERIA */
+    .galeria{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .galeria div{
+      background:linear-gradient(120deg, #fdfbff, #ece6ff);
+      border-radius:var(--radius);
+      height:150px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--dark);
+      font-size:1rem;
+      font-weight:600;
+      border:1px solid #e9e3ff;
+      box-shadow:0 4px 18px rgba(0,0,0,0.05);
+      transition:0.3s;
+    }
+
+    .galeria div:hover{
+      transform:scale(1.03);
+      background:linear-gradient(120deg, #ffffff, #f0eaff);
+    }
+
+    /* REVEAL */
+    .reveal{
+      border:1px solid #e5ddff;
+      border-radius:var(--radius);
+      padding:14px 18px;
+      background:rgba(255,255,255,0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .reveal button{
+      background:none;
+      border:none;
+      font-size:1.07rem;
+      font-weight:600;
+      color:var(--purple);
+      cursor:pointer;
+      width:100%;
+      text-align:left;
+      letter-spacing:0.3px;
+      transition:0.2s;
+    }
+
+    .reveal button:hover{
+      color:#7a6df5;
+      transform:translateX(4px);
+    }
+
+    .hidden{
+      display:none;
+      margin-top:8px;
+      color:#3e3366;
+      font-size:1.05rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* PLAYER */
+    .playlist{
+      background:var(--glass);
+      padding:24px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.5);
+      backdrop-filter:blur(12px);
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .playlist h2{
+      font-family:'Playfair Display', serif;
+      color:var(--purple);
+      border-left:4px solid var(--gold);
+      padding-left:10px;
+      margin-bottom:8px;
+    }
+
+    footer{
+      text-align:center;
+      margin-top:18px;
+      font-size:1.15rem;
+      color:#3a2a66;
+      font-family:'Playfair Display', serif;
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width:600px){
+      body{padding:14px}
+
+      .banner h1{
+        font-size:1.9rem;
+      }
+
+      .card, .quote, .playlist{
+        padding:22px;
+      }
+
+      .galeria{
+        grid-template-columns:1fr;
+      }
+
+      .quote{font-size:1.18rem;}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <!-- BANNER -->
+  <section class="banner">
+    <h1>Feliz Aniversário, meu bem ❤️</h1>
+    <p>Simples, mas o que vale é a intenção, né?</p>
+  </section>
+
+  <!-- CARTA -->
+  <div class="card">
+    <h2>📬 Pra você</h2>
+    <p>
+      Ainda não comemoramos Aniversários da forma mais ideal, mas daqui a um tempo isso será diferente e não terá mais apenas textos, não será apenas contato online. Nem sempre concordamos com tudo né, mas isso nos faz entender que não somos iguais e essas diferenças é o que nos fazem únicos.
+    </p>
+    <p>
+      Você é uma parte importante na minha vida, mesmo à distância. Sei que as vezes você não entende a minha ausencia, mas essa ausencia agora nos dará mais tempo juntos futuramente.
+    </p>
+  </div>
+
+  <!-- CITAÇÃO -->
+  <div class="quote">
+    <p>Feliz Aniversário, que Deus te dê muitos anos de vida, saúde, paz, alegria e felicidades. Que nunca te falte ânimo e forças para alcançar os seus objetivos e jamais se esqueça que você tem capacidade de fazer qualquer coisa, basta se interessar e se esforçar. Eu cobro de você porque eu sei que você tem potencial de melhorar cada vez mais. Obrigada por me dar seu tempo, dedicação e querer fazer dar certo.</p>
+  </div>
+
+  <!-- GALERIA -->
+  <div class="card">
+    <h2>✨ Nosso cantinho</h2>
+    <p>Um dia essas fotos aqui vão ser nossas. Até lá, deixei espaços reservados. Porque sei que vão existir.</p>
+    <div class="galeria">
+      <div>Foto 1</div>
+      <div>Foto 2</div>
+      <div>Foto 3</div>
+      <div>Foto 4</div>
+    </div>
+  </div>
+
+  <!-- REVEAL -->
+  <div class="card">
+    <h2>🎁 Quatro coisas sobre você</h2>
+    <div class="reveal-list">
+
+      <div class="reveal">
+        <button onclick="toggle('a1')">1. Algo que eu admiro em você</button>
+        <p id="a1" class="hidden">A sua paciência e determinação em esperar, o seu interesse em fazer dar certo e a sua organização. São coisas que valorizo e que sei que irá contribuir de forma positiva para nós.</p>
+      </div>
+
+      <div class="reveal">
+        <button onclick="toggle('a2')">2. Algo que eu nunca te disse</button>
+        <p id="a2" class="hidden">Às vezes eu sinto uma vontade enorme de estar ao seu lado pessoalmente e às vezes sinto como se já fosse real. É uma sensação que não dá pra explicar, mas eu consigo sentir.</p>
+      </div>
+
+      <div class="reveal">
+        <button onclick="toggle('a3')">3. Algo que quero viver com você</button>
+        <p id="a3" class="hidden">Você já sabe, vamos fazer planos, construir uma familia e alcançar metas, sempre com muita união, confiança e parceria.</p>
+      </div>
+
+      <div class="reveal">
+        <button onclick="toggle('a4')">4. Algo sobre nós</button>
+        <p id="a4" class="hidden">
+          "O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha. Não maltrata, não procura seus interesses, não se ira facilmente, não guarda rancor. O amor não se alegra com a injustiça, mas se alegra com a verdade. Tudo sofre, tudo crê, tudo espera, tudo suporta."
+          <br><br>
+          1 Coríntios 13:4-7
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MÚSICA -->
+  <div class="playlist">
+    <h2>🎧 Um som que represente...</h2>
+    <br>
+    <audio controls>
+      <source src="grava essa ideia.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <footer>
+    Eu amo você ❤️
+  </footer>
+
+</div>
+
+<script>
+  function toggle(id){
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>
